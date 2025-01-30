@@ -1,0 +1,33 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" href="{% url 'home' %}">Navbar</a> <!-- Указывается ссылка по имени в urls -->
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Главная</a></li>
+            {% if request.user.is_authenticated%} <!--пользователь авторизован, то появляется кнопка-->
+            <li class="nav-item"><a class="nav-link" href="{% url 'add_news' %}">Добавить новость</a></li>
+            {% endif %}
+            {% comment %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'me' %}">Об авторе</a></li>
+            {% endcomment %}
+        </ul>
+
+        <span class="navbar-right">
+            {% if request.user.is_authenticated%}
+            Добро пожаловать, {{ user.username }} | <a href="{% url 'logout' %}">Выход</a>
+                
+            {% else %}
+            <a href="{% url 'register' %}">Регистрация</a> | <a href="{% url 'login' %}">Авторизация</a>
+            {% endif %}
+            
+        </span>
+    </div>
+</nav>
+
+
+

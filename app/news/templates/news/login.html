@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Login :: {{ block.super }}
+{% endblock %}
+
+{% block sidebar %}
+{% include 'inc/_sidebar.html' %}
+{% endblock %}
+
+{% block content %}
+
+<h1>Login</h1>
+
+<form method="post">
+    {% csrf_token %} <!--генирирует ключ,защищает от подделки, без этого не будет работать-->
+    {{ form.as_p }}  <!-- Это отображение нашей формы(автоматическок), помимо p ест ul, table, div-->
+    <!--в шаблоне add_news есть закоментированные примеры-->
+    <button type="submit" class="btn btn-primary btn-block">Вход</button>
+</form>
+
+
+
+{% endblock %}

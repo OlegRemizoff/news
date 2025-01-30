@@ -1,0 +1,10 @@
+#header,
+    .module h2, .module caption, .inline-group h2{
+    background-color: #199dde;
+    background: #1193d4;
+}
+
+#branding h1, #branding h1 a:link, #branding h1 a:visited{
+    color: #0afa32;
+}
+
